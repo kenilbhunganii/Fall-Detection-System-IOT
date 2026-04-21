@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Fall Detection Dashboard</title>
+
+<style>
+
+body {
+    font-family: Arial;
+    background: #f5f5f5;
+    text-align: center;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin: 40px auto;
+    width: 350px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px gray;
+}
+
+.ok {
+    color: green;
+    font-size: 28px;
+}
+
+.fall {
+    color: red;
+    font-size: 28px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Fall Detection Dashboard</h1>
+
+<div class="card">
+
+<p>Status:</p>
+<h2 id="status">Loading...</h2>
+
+<p>Fall Count:</p>
+<h3 id="count">0</h3>
+
+<p>Last Event:</p>
+<h3 id="last">None</h3>
+
+</div>
+
+<script>
+
+function updateDashboard() {
+
+    fetch("/data")
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        console.log(data)
+
+        let statusElement =
+            document.getElementById("status")
+
+        statusElement.innerText =
+            data.status
+
+        if (data.status === "FALL")
+            statusElement.className = "fall"
+
+        else
+            statusElement.className = "ok"
+
+        document.getElementById("count").innerText =
+            data.fall_count
+
+        document.getElementById("last").innerText =
+            data.last_event
+
+    })
+
+    .catch(error =>
+        console.log("Fetch error:", error)
+    )
+
+}
+
+setInterval(updateDashboard, 2000)
+
+updateDashboard()
+
+</script>
+
+</body>
+</html>
